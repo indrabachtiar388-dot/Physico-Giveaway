@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Physico Giveaway</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #007bff;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+    header .contact {
+      margin-top: 6px;
+    }
+    header .contact a {
+      color: #fff;
+      text-decoration: none;
+      background: rgba(255,255,255,0.2);
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: 0.3s;
+      font-size: 14px;
+    }
+    header .contact a:hover {
+      background: rgba(255,255,255,0.35);
+    }
+    .container {
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+    .giveaway {
+      background: white;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+      border-top: 4px solid #007bff;
+    }
+    .giveaway:hover {
+      transform: translateY(-4px);
+    }
+    .title {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #222;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    .badge.active { background: #e3f2fd; color: #0d47a1; }
+    .badge.upcoming { background: #fff3cd; color: #856404; }
+    .badge.ended { background: #f8d7da; color: #721c24; }
+    .duration {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 6px;
+    }
+    .countdown {
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 12px;
+      color: #007bff;
+    }
+    .note {
+      font-size: 15px;
+      margin-bottom: 15px;
+      color: #333;
+      white-space: pre-line;
+    }
+    .note a {
+      color: #007bff;
+      text-decoration: none;
+    }
+    .note a:hover {
+      text-decoration: underline;
+    }
+    .link {
+      display: inline-block;
+      padding: 10px 16px;
+      background: #007bff;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+      font-size: 15px;
+    }
+    .link:hover {
+      background: #0056b3;
+    }
+    .link.disabled {
+      background: gray;
+      pointer-events: none;
+      cursor: not-allowed;
+    }
+    .winner {
+      margin-top: 14px;
+      padding: 12px;
+      background: #e8f5e9;
+      border: 1px solid #4caf50;
+      border-radius: 8px;
+      font-size: 15px;
+      color: #2e7d32;
+      font-weight: bold;
+    }
+    .winner a {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 13px;
+      padding: 6px 10px;
+      background: #4caf50;
+      color: white;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .winner a:hover {
+      background: #388e3c;
+    }
+    .pending {
+      margin-top: 12px;
+      font-size: 14px;
+      color: #888;
+      font-style: italic;
+    }
+
+    /* Responsif */
+    @media (max-width: 600px) {
+      header {
+        text-align: center;
+        justify-content: center;
+      }
+      header h1 {
+        font-size: 18px;
+        width: 100%;
+      }
+      header .contact {
+        width: 100%;
+        margin-top: 10px;
+      }
+      .title { font-size: 17px; }
+      .note { font-size: 14px; }
+      .link { font-size: 14px; padding: 8px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎉 Giveaway Center</h1>
+    <div class="contact">
+      <a href="https://t.me/Physicooo" target="_blank">📩 Kontak Admin</a>
+    </div>
+  </header>
+
+  <div class="container" id="giveaway-list"></div>
+
+  <script>
+    function formatDate(dateStr) {
+      const options = { day: "2-digit", month: "long", year: "numeric" };
+      return new Date(dateStr).toLocaleDateString("id-ID", options);
+    }
+
+    // fungsi agar link di note otomatis bisa diklik
+    function parseLinks(text) {
+      return text.replace(
+        /(https?:\/\/[^\s]+)/g,
+        '<a href="$1" target="_blank">$1</a>'
+      );
+    }
+
+    // Daftar giveaway
+    const giveaways = [
+      {
+        title: "Giveaway 1 - 0.1 SOL untuk 1 pemenang",
+        note: "Syarat:\n1. Follow Twitter @indrbchtrrr\n2. Like & RT postingan terakhir\n3. Isi form di bawah",
+        link: "https://forms.gle/xxxxxx",
+        startDate: "2025-08-17",
+        endDate: "2025-08-22",
+        winner: "Budi" ,
+        proof: "https://solscan.io/tx/5wHVzq82su2znjwE4aTXNg5Z6TSPEQFbMBcSibD1AsxjZ6pQh1HTSYUDkdLKMrGYPMaGfpXuVo9jXqJYeWKbCKCk"
+      },
+      {
+        title: "Giveaway 2 - 100Ribu/1 orang (5 Pemenang)",
+        note: "Syarat:\n1. Join Discord : https://discord.gg/DY8dB6Ec6m\n2. Pastikan memakai akun minimal 1 bulan\n3. Klik Ikuti giveaway untuk kirim bukti\n4. Akan hangus jika kalian memakai akun baru, bisa multiple account",
+        link: "https://docs.google.com/forms/d/e/1FAIpQLSfr7nNcT1g1xY_WypmYyiDt8X8Jk-h1DFc2qUHux43_Qu4RgA/viewform?usp=dialog",
+        startDate: "2025-08-28",
+        endDate: "2025-09-05",
+        winner: "",
+        proof: ""
+      }
+    ];
+
+    const container = document.getElementById("giveaway-list");
+    const today = new Date();
+
+    giveaways.forEach((gw, index) => {
+      const div = document.createElement("div");
+      div.className = "giveaway";
+
+      const title = document.createElement("div");
+      title.className = "title";
+      title.textContent = gw.title;
+
+      const duration = document.createElement("div");
+      duration.className = "duration";
+      duration.textContent = `Durasi: ${formatDate(gw.startDate)} – ${formatDate(gw.endDate)}`;
+
+      const note = document.createElement("div");
+      note.className = "note";
+      note.innerHTML = parseLinks(gw.note); // ⬅️ link auto aktif
+
+      const link = document.createElement("a");
+      link.href = gw.link;
+      link.textContent = "Ikuti Giveaway";
+
+      const start = new Date(gw.startDate);
+      const end = new Date(gw.endDate);
+
+      let badge = document.createElement("div");
+      badge.className = "badge";
+
+      let countdownDiv = document.createElement("div");
+      countdownDiv.className = "countdown";
+      countdownDiv.id = "countdown-" + index;
+
+      div.appendChild(title);
+      div.appendChild(badge);
+      div.appendChild(duration);
+      div.appendChild(countdownDiv);
+      div.appendChild(note);
+
+      if (today < start) {
+        badge.textContent = "🔔 Belum Dimulai";
+        badge.classList.add("upcoming");
+        link.className = "link disabled";
+        link.textContent = "Belum Dimulai";
+        div.appendChild(link);
+        countdownDiv.textContent = "Mulai pada: " + formatDate(gw.startDate);
+      } else if (today > end) {
+        badge.textContent = "❌ Selesai";
+        badge.classList.add("ended");
+        link.className = "link disabled";
+        link.textContent = "Giveaway Selesai";
+        div.appendChild(link);
+
+        if (gw.winner && gw.winner.trim() !== "") {
+          const winnerDiv = document.createElement("div");
+          winnerDiv.className = "winner";
+          winnerDiv.innerHTML = "🏆 Pemenang: " + gw.winner;
+          if (gw.proof && gw.proof.trim() !== "") {
+            const proofLink = document.createElement("a");
+            proofLink.href = gw.proof;
+            proofLink.target = "_blank";
+            proofLink.textContent = "📎 Lihat Bukti";
+            winnerDiv.appendChild(proofLink);
+          }
+          div.appendChild(winnerDiv);
+        } else {
+          const pendingDiv = document.createElement("div");
+          pendingDiv.className = "pending";
+          pendingDiv.textContent = "Menunggu pengumuman pemenang...";
+          div.appendChild(pendingDiv);
+        }
+      } else {
+        badge.textContent = "✅ Sedang Berlangsung";
+        badge.classList.add("active");
+        link.className = "link";
+        div.appendChild(link);
+
+        // countdown realtime
+        function updateCountdown() {
+          const now = new Date().getTime();
+          const distance = new Date(gw.endDate).getTime() - now;
+
+          if (distance <= 0) {
+            countdownDiv.textContent = "Waktu habis!";
+            return;
+          }
+          const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+          const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+          const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+          countdownDiv.textContent = `⏳ Sisa waktu: ${days}h ${hours}j ${minutes}m ${seconds}d`;
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+      }
+
+      container.appendChild(div);
+    });
+  </script>
+</body>
+</html>
